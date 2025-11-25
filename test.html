@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Orientamento Psicoterapia</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338ca;
+            --bg: #F3F4F6;
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-sec: #6B7280;
+            --cbt-color: #36A2EB;
+            --sist-color: #FF6384;
+            --dina-color: #FFCE56;
+            --gest-color: #4BC0C0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            background-color: #E5E7EB;
+            border-radius: 9999px;
+            height: 8px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Question Section */
+        .question-text {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-btn {
+            background-color: white;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background-color: #EEF2FF;
+            transform: translateY(-2px);
+        }
+
+        /* Results Section */
+        #result-container {
+            display: none;
+            text-align: center;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            margin: 0 auto 2rem auto;
+        }
+
+        .winner-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .description-box {
+            background-color: #F9FAFB;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            text-align: left;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            color: var(--text-sec);
+        }
+
+        .restart-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .restart-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Footer info */
+        .footer-note {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #9CA3AF;
+            text-align: center;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem;
+                width: 95%;
+            }
+            .question-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="quiz-container">
+        <h1>Orientamento Psicoterapeutico</h1>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div id="question-box">
+            <div class="question-text" id="question-text">Caricamento domanda...</div>
+            <div class="options-grid" id="options-container">
+                </div>
+        </div>
+
+        <div class="footer-note">Domanda <span id="current-q-num">1</span> di 40</div>
+    </div>
+
+    <div class="container" id="result-container">
+        <h1>Il tuo Profilo Ideale</h1>
+        
+        <div class="chart-wrapper">
+            <canvas id="resultsChart"></canvas>
+        </div>
+
+        <h2 id="winner-name" class="winner-title"></h2>
+        
+        <div id="winner-description" class="description-box">
+            </div>
+
+        <button class="restart-btn" onclick="location.reload()">Ricomincia il Test</button>
+    </div>
+
+    <script>
+        // --- DATA: The 40 Questions ---
+        // Types: 'cbt' (Cognitivo), 'sist' (Sistemico), 'dina' (Dinamico), 'gest' (Gestalt/Umanistico)
+        
+        const questions = [
+            // Area 1: Epistemologia
+            {
+                text: "Secondo te, la sofferenza psicologica nasce principalmente da:",
+                options: [
+                    { text: "Pensieri distorti o schemi mentali rigidi.", type: "cbt" },
+                    { text: "Conflitti inconsci irrisolti del passato.", type: "dina" },
+                    { text: "Dinamiche relazionali disfunzionali nel presente.", type: "sist" }
+                ]
+            },
+            {
+                text: "Quale frase ti risuona di più?",
+                options: [
+                    { text: "\"Non sono le cose a turbarci, ma l'opinione che abbiamo di esse.\"", type: "cbt" },
+                    { text: "\"Il tutto è più della somma delle singole parti.\"", type: "gest" }, // Gestalt/Sist
+                    { text: "\"Siamo condannati a ripetere ciò che non ricordiamo.\"", type: "dina" }
+                ]
+            },
+            {
+                text: "Il \"passato\" del paziente serve a:",
+                options: [
+                    { text: "Capire come si sono formati gli schemi attuali, ma lavoro sul presente.", type: "cbt" },
+                    { text: "È il cuore della terapia: devo ricostruire la storia profonda.", type: "dina" },
+                    { text: "Mi interessa la storia delle generazioni e i miti familiari trasmessi.", type: "sist" }
+                ]
+            },
+            {
+                text: "Cosa pensi dell'Inconscio?",
+                options: [
+                    { text: "È la chiave di tutto.", type: "dina" },
+                    { text: "Preferisco parlare di \"processi non consapevoli\" o schemi automatici.", type: "cbt" },
+                    { text: "Mi interessa più il \"non detto\" nelle relazioni che l'inconscio del singolo.", type: "sist" }
+                ]
+            },
+            {
+                text: "La realtà è:",
+                options: [
+                    { text: "Oggettiva: ci sono comportamenti sani e patologici.", type: "cbt" },
+                    { text: "Costruita: ognuno ha la sua narrazione soggettiva.", type: "sist" },
+                    { text: "Fenomenologica: conta solo l'esperienza del \"qui ed ora\".", type: "gest" }
+                ]
+            },
+            {
+                text: "Come vedi il sintomo (es. un attacco di panico)?",
+                options: [
+                    { text: "Un errore di sistema da correggere o gestire.", type: "cbt" },
+                    { text: "Un messaggio metaforico che protegge un equilibrio familiare.", type: "sist" },
+                    { text: "Un compromesso tra un desiderio e una difesa interna.", type: "dina" }
+                ]
+            },
+            {
+                text: "Quanto credi nel potere dell'insight (capire razionalmente il problema)?",
+                options: [
+                    { text: "Fondamentale, ma deve seguire l'azione comportamentale.", type: "cbt" },
+                    { text: "È il motore del cambiamento strutturale.", type: "dina" },
+                    { text: "Non basta capire, bisogna sentire o cambiare la regola del gioco.", type: "gest" }
+                ]
+            },
+            {
+                text: "L'essere umano è guidato soprattutto da:",
+                options: [
+                    { text: "Obiettivi e credenze.", type: "cbt" },
+                    { text: "Pulsioni e desideri profondi.", type: "dina" },
+                    { text: "Bisogno di appartenenza e lealtà al gruppo.", type: "sist" }
+                ]
+            },
+            {
+                text: "Il cambiamento avviene quando:",
+                options: [
+                    { text: "Si impara a pensare in modo diverso.", type: "cbt" },
+                    { text: "Si integra una parte rinnegata di sé.", type: "gest" },
+                    { text: "Cambia il modo in cui gli altri rispondono a noi.", type: "sist" }
+                ]
+            },
+            {
+                text: "Se dovessi usare una metafora per la mente, sarebbe:",
+                options: [
+                    { text: "Un computer da riprogrammare.", type: "cbt" },
+                    { text: "Un iceberg sommerso.", type: "dina" },
+                    { text: "Una rete di connessioni.", type: "sist" }
+                ]
+            },
+            
+            // Area 2: Setting
+            {
+                text: "Chi vorresti idealmente nella stanza?",
+                options: [
+                    { text: "Solo l'individuo, faccia a faccia.", type: "gest" },
+                    { text: "Solo l'individuo, sul lettino o comunque distaccato.", type: "dina" },
+                    { text: "Tutta la famiglia o la coppia.", type: "sist" }
+                ]
+            },
+            {
+                text: "Quanto deve durare la terapia ideale?",
+                options: [
+                    { text: "Il meno possibile per risolvere il problema (mesi).", type: "cbt" },
+                    { text: "Quanto serve per una trasformazione profonda (anni).", type: "dina" },
+                    { text: "A cicli: si lavora, ci si ferma, si riprende.", type: "sist" }
+                ]
+            },
+            {
+                text: "Che tipo di relazione vuoi col paziente?",
+                options: [
+                    { text: "Collaborativa, paritaria, quasi \"educativa\".", type: "cbt" },
+                    { text: "Neutra, per permettere il transfert.", type: "dina" },
+                    { text: "Autentica, calda, basata sul contatto umano diretto.", type: "gest" }
+                ]
+            },
+            {
+                text: "Quanto parli durante la seduta?",
+                options: [
+                    { text: "Molto: spiego, guido, do compiti.", type: "cbt" },
+                    { text: "Poco: lascio spazio alle associazioni del paziente.", type: "dina" },
+                    { text: "Intervengo in modo strategico per scardinare equilibri.", type: "sist" }
+                ]
+            },
+            {
+                text: "Sei a tuo agio col silenzio prolungato in seduta?",
+                options: [
+                    { text: "Sì, è uno strumento potentissimo di lavoro.", type: "dina" },
+                    { text: "Ni, preferisco usarlo per far emergere emozioni nel qui ed ora.", type: "gest" },
+                    { text: "No, preferisco un dialogo attivo e costruttivo.", type: "cbt" }
+                ]
+            },
+            {
+                text: "Cosa pensi dei \"compiti a casa\" (homework)?",
+                options: [
+                    { text: "Essenziali per generalizzare il lavoro.", type: "cbt" },
+                    { text: "Inutili, il lavoro si fa in stanza.", type: "dina" },
+                    { text: "Utili se sono prescrizioni paradossali o osservazioni.", type: "sist" }
+                ]
+            },
+            {
+                text: "L'uso del contatto fisico o di esercizi corporei:",
+                options: [
+                    { text: "Mai.", type: "dina" },
+                    { text: "Perché no? Se serve a sbloccare un'emozione.", type: "gest" },
+                    { text: "Nelle sculture familiari si usa lo spazio corporeo.", type: "sist" }
+                ]
+            },
+            {
+                text: "Ti sentiresti a tuo agio a lavorare con uno specchio unidirezionale e un collega che ti osserva?",
+                options: [
+                    { text: "Sì, è il mio metodo preferito (lavoro d'équipe).", type: "sist" },
+                    { text: "Mi metterebbe ansia, preferisco l'intimità a due.", type: "dina" } // Also valid for Gestalt
+                ]
+            },
+            {
+                text: "Come gestisci le regole del setting (orari, pagamenti)?",
+                options: [
+                    { text: "In modo rigido, sono parte della cura (la cornice).", type: "dina" },
+                    { text: "In modo flessibile ma chiaro (contratto terapeutico).", type: "cbt" } // Also valid for Gestalt
+                ]
+            },
+            {
+                text: "Se un paziente ti chiede \"Lei cosa farebbe al posto mio?\", tu:",
+                options: [
+                    { text: "Analizzo perché me lo chiede.", type: "dina" },
+                    { text: "Posso dare un consiglio o insegnare una tecnica di problem solving.", type: "cbt" },
+                    { text: "Gli chiedo cosa direbbe suo padre al posto suo.", type: "sist" }
+                ]
+            },
+
+            // Area 3: Stile
+            {
+                text: "Ti definisci più:",
+                options: [
+                    { text: "Razionale e logico.", type: "cbt" },
+                    { text: "Intuitivo e creativo.", type: "gest" },
+                    { text: "Riflessivo e analitico.", type: "dina" }
+                ]
+            },
+            {
+                text: "Ti piace avere protocolli chiari da seguire?",
+                options: [
+                    { text: "Sì, mi danno sicurezza.", type: "cbt" },
+                    { text: "No, mi sento in gabbia. Preferisco improvvisare sul momento.", type: "gest" },
+                    { text: "Mi servono mappe teoriche generali, non protocolli step-by-step.", type: "sist" }
+                ]
+            },
+            {
+                text: "Di fronte a un'emozione fortissima del paziente (pianto disperato), tu:",
+                options: [
+                    { text: "Resto lucido e analizzo cosa l'ha scatenata.", type: "cbt" },
+                    { text: "Mi connetto empaticamente e la vivo con lui.", type: "gest" },
+                    { text: "Osservo come cambia l'atmosfera nella stanza/relazione.", type: "sist" }
+                ]
+            },
+            {
+                text: "Ti piace \"sfidare\" o provocare il paziente?",
+                options: [
+                    { text: "Sì, se serve a rompere uno schema.", type: "sist" },
+                    { text: "No, preferisco accogliere e contenere.", type: "dina" }
+                ]
+            },
+            {
+                text: "Quanto ti interessa la ricerca scientifica e i dati?",
+                options: [
+                    { text: "Moltissimo, voglio usare metodi evidence-based.", type: "cbt" },
+                    { text: "Mi interessa più la letteratura, la filosofia o l'arte.", type: "dina" },
+                    { text: "Mi interessa la complessità e la teoria dei sistemi.", type: "sist" }
+                ]
+            },
+            {
+                text: "Sei disposto a \"metterti in gioco\" personalmente in seduta (self-disclosure)?",
+                options: [
+                    { text: "Sì, se la mia esperienza può aiutare.", type: "gest" },
+                    { text: "Assolutamente no, devo restare uno schermo bianco.", type: "dina" }
+                ]
+            },
+            {
+                text: "Ti piace lavorare con i simboli e i sogni?",
+                options: [
+                    { text: "Sì, sono la via regia.", type: "dina" },
+                    { text: "Sì, ma li \"metto in scena\" nel presente.", type: "gest" },
+                    { text: "Preferisco lavorare su comportamenti concreti.", type: "cbt" }
+                ]
+            },
+            {
+                text: "Ti senti più un:",
+                options: [
+                    { text: "Allenatore / Insegnante.", type: "cbt" },
+                    { text: "Archeologo.", type: "dina" },
+                    { text: "Regista teatrale.", type: "gest" } // Also valid for Systemic
+                ]
+            },
+            {
+                text: "Come tolleri l'incertezza?",
+                options: [
+                    { text: "Male, voglio capire subito diagnosi e prognosi.", type: "cbt" },
+                    { text: "Bene, so stare nel caos creativo.", type: "gest" },
+                    { text: "Bene, l'attesa è parte del processo.", type: "dina" }
+                ]
+            },
+            {
+                text: "Ti piace usare test e questionari?",
+                options: [
+                    { text: "Sì, molto utili per monitorare.", type: "cbt" },
+                    { text: "No, riducono la complessità della persona.", type: "gest" } // Valid for Dina/Sist too
+                ]
+            },
+
+            // Area 4: Scenari
+            {
+                text: "Paziente con fobia dei piccioni. Cosa ti viene spontaneo fare?",
+                options: [
+                    { text: "Capire cosa simboleggia il piccione nella sua infanzia.", type: "dina" },
+                    { text: "Accompagnarlo gradualmente vicino a un piccione.", type: "cbt" },
+                    { text: "Chiedere chi altro in famiglia ha paure simili.", type: "sist" }
+                ]
+            },
+            {
+                text: "Coppia in crisi. Lui non parla, lei urla.",
+                options: [
+                    { text: "Do la parola a lui e chiedo a lei di ascoltare (regole di comunicazione).", type: "sist" },
+                    { text: "Analizzo le proiezioni che si scambiano a vicenda.", type: "dina" },
+                    { text: "Vedo la coppia, ma potrei suggerire percorsi individuali.", type: "cbt" }
+                ]
+            },
+            {
+                text: "Un paziente ti dice \"Mi sento diviso in due parti\".",
+                options: [
+                    { text: "Uso la tecnica della sedia vuota per far parlare le due parti.", type: "gest" },
+                    { text: "Analizzo il conflitto intrapsichico.", type: "dina" },
+                    { text: "Indago le credenze contrastanti.", type: "cbt" }
+                ]
+            },
+            {
+                text: "Un adolescente anoressica.",
+                options: [
+                    { text: "È indispensabile convocare i genitori. Il problema non è solo suo.", type: "sist" },
+                    { text: "Lavoro sui suoi schemi di perfezionismo e controllo.", type: "cbt" },
+                    { text: "Lavoro sul rifiuto del corpo femminile materno.", type: "dina" }
+                ]
+            },
+            {
+                text: "Paziente che non ottiene risultati dopo 6 mesi.",
+                options: [
+                    { text: "Rivaluto la diagnosi e cambio tecnica/protocollo.", type: "cbt" },
+                    { text: "Analizzo le resistenze: perché non vuole guarire?", type: "dina" },
+                    { text: "Introduco una variabile nuova nel sistema (es. chiamo il partner).", type: "sist" }
+                ]
+            },
+            {
+                text: "L'obiettivo finale della terapia è:",
+                options: [
+                    { text: "L'autonomia e la gestione dei sintomi.", type: "cbt" },
+                    { text: "La conoscenza di sé e la verità interiore.", type: "dina" },
+                    { text: "L'autenticità e la pienezza dell'esperienza.", type: "gest" }
+                ]
+            },
+            {
+                text: "Cosa pensi del DSM-5 (Manuale Diagnostico)?",
+                options: [
+                    { text: "La mia bibbia.", type: "cbt" },
+                    { text: "Utile per comunicare, ma non descrive la persona.", type: "gest" },
+                    { text: "Un'etichetta pericolosa che cristallizza il sistema.", type: "sist" }
+                ]
+            },
+            {
+                text: "Preferisci lavorare sul:",
+                options: [
+                    { text: "Come (il processo).", type: "gest" },
+                    { text: "Cosa (il contenuto).", type: "cbt" },
+                    { text: "Perché (la causa).", type: "dina" }
+                ]
+            },
+            {
+                text: "Ti affascina di più:",
+                options: [
+                    { text: "L'efficacia e la rapidità.", type: "cbt" },
+                    { text: "La profondità e il mistero.", type: "dina" },
+                    { text: "L'interconnessione e la complessità.", type: "sist" }
+                ]
+            },
+            {
+                text: "Se non fossi psicologo, saresti:",
+                options: [
+                    { text: "Un ingegnere o un biologo.", type: "cbt" },
+                    { text: "Uno scrittore o uno storico.", type: "dina" },
+                    { text: "Un sociologo o un antropologo.", type: "sist" }
+                ]
+            }
+        ];
+
+        // --- Logic ---
+        let currentQuestion = 0;
+        let scores = { cbt: 0, sist: 0, dina: 0, gest: 0 };
+        
+        // Element References
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('result-container');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const progressBar = document.getElementById('progress-bar');
+        const currentQNum = document.getElementById('current-q-num');
+
+        // Descriptions
+        const descriptions = {
+            cbt: `
+                <strong>L'Ingegnere della Mente.</strong><br><br>
+                Ti orienti verso un approccio <strong>Cognitivo-Comportamentale</strong>.
+                Sei una persona pragmatica, logica e orientata agli obiettivi. Ti piace avere strumenti concreti, misurare i risultati e lavorare sul "qui ed ora". 
+                Vedi la mente come un sistema di elaborazione informazioni che a volte presenta dei "bug" (bias, pensieri disfunzionali) che possono essere corretti.
+                <br><br>
+                <strong>Scuole consigliate:</strong> Scuole CBT (Studi Cognitivi, SPC), Costruttivismo.
+            `,
+            sist: `
+                <strong>L'Architetto delle Relazioni.</strong><br><br>
+                Ti orienti verso un approccio <strong>Sistemico-Relazionale</strong>.
+                Non ti accontenti di guardare il singolo albero, vuoi vedere tutta la foresta. Sei affascinato dalla complessità, dai legami familiari e da come le persone si influenzano a vicenda.
+                Per te il sintomo non è "dentro" la persona, ma "tra" le persone. Ami lavorare con coppie e famiglie o decodificare i giochi relazionali.
+                <br><br>
+                <strong>Scuole consigliate:</strong> Eteropoiesi, Centro Milanese (CMTF), Accademia Romana, Logos.
+            `,
+            dina: `
+                <strong>L'Esploratore del Profondo.</strong><br><br>
+                Ti orienti verso un approccio <strong>Psicodinamico / Psicoanalitico</strong>.
+                Sei attratto dal mistero, dall'inconscio e dalla storia profonda dell'individuo. Non cerchi soluzioni rapide, ma verità durature.
+                Sei capace di tollerare l'incertezza, il silenzio e le emozioni intense. Vedi il sintomo come la punta di un iceberg che nasconde conflitti antichi.
+                <br><br>
+                <strong>Scuole consigliate:</strong> Scuole di Psicoterapia Psicoanalitica, Adleriana, Junghiana.
+            `,
+            gest: `
+                <strong>L'Artista dell'Esperienza.</strong><br><br>
+                Ti orienti verso un approccio <strong>Umanistico / Gestaltico</strong>.
+                Per te la terapia è un incontro umano autentico. Sei intuitivo, creativo e lavori molto con le emozioni e il corpo nel "qui ed ora".
+                Non ti piacciono le etichette diagnostiche fredde; punti all'autenticità, alla responsabilità e alla crescita personale del paziente.
+                <br><br>
+                <strong>Scuole consigliate:</strong> Scuole di Gestalt, Analisi Transazionale, Approccio Centrato sul Cliente.
+            `
+        };
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            questionText.innerText = q.text;
+            currentQNum.innerText = currentQuestion + 1;
+            
+            // Update Progress Bar
+            const progressPct = ((currentQuestion) / questions.length) * 100;
+            progressBar.style.width = `${progressPct}%`;
+
+            // Clear old options
+            optionsContainer.innerHTML = '';
+
+            // Create buttons
+            q.options.forEach(opt => {
+                const btn = document.createElement('div');
+                btn.className = 'option-btn';
+                btn.innerText = opt.text;
+                btn.onclick = () => handleAnswer(opt.type);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(type) {
+            scores[type]++;
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizContainer.style.display = 'none';
+            resultContainer.style.display = 'block';
+
+            // Determine Winner
+            const sortedScores = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+            const winnerKey = sortedScores[0][0];
+            const winnerScore = sortedScores[0][1];
+
+            // Set Title based on key
+            const names = {
+                cbt: "Approccio Cognitivo-Comportamentale",
+                sist: "Approccio Sistemico-Relazionale",
+                dina: "Approccio Psicodinamico",
+                gest: "Approccio Umanistico / Gestalt"
+            };
+
+            document.getElementById('winner-name').innerText = names[winnerKey];
+            document.getElementById('winner-description').innerHTML = descriptions[winnerKey];
+
+            // Render Chart
+            renderChart();
+        }
+
+        function renderChart() {
+            const ctx = document.getElementById('resultsChart').getContext('2d');
+            
+            // Data for chart
+            const dataValues = [scores.cbt, scores.sist, scores.dina, scores.gest];
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Cognitivo (CBT)', 'Sistemico', 'Psicodinamico', 'Gestalt/Uman.'],
+                    datasets: [{
+                        data: dataValues,
+                        backgroundColor: [
+                            '#36A2EB', // CBT Blue
+                            '#FF6384', // Sist Red/Pink
+                            '#FFCE56', // Dina Yellow
+                            '#4BC0C0'  // Gest Teal
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Inter', sans-serif"
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Start
+        loadQuestion();
+
+    </script>
+</body>
+</html>
