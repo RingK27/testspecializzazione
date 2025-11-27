@@ -202,326 +202,340 @@
         // Types: 'cbt' (Cognitivo), 'sist' (Sistemico), 'dina' (Dinamico), 'gest' (Gestalt/Umanistico)
         
         const questions = [
-            // Area 1: Epistemologia
+            // --- AREA 1: VISIONE DEL MONDO E DELLA SOFFERENZA ---
             {
-                text: "Secondo te, la sofferenza psicologica nasce principalmente da:",
+                text: "Di fronte a un problema complesso, il tuo istinto è:",
                 options: [
-                    { text: "Pensieri distorti o schemi mentali rigidi.", type: "cbt" },
-                    { text: "Conflitti inconsci irrisolti del passato.", type: "dina" },
-                    { text: "Dinamiche relazionali disfunzionali nel presente.", type: "sist" }
+                    { text: "Scomporlo in parti più piccole e affrontarle una alla volta.", type: "cbt" }, // Riduzionismo funzionale
+                    { text: "Cercare il significato nascosto o l'origine profonda che lo alimenta.", type: "dina" }, // Determinismo psichico
+                    { text: "Allargare lo sguardo per vedere come le parti si influenzano a vicenda.", type: "sist" } // Complessità/Connessione
                 ]
             },
             {
-                text: "Quale frase ti risuona di più?",
+                text: "Cos'è per te un sintomo (es. l'ansia)?",
                 options: [
-                    { text: "\"Non sono le cose a turbarci, ma l'opinione che abbiamo di esse.\"", type: "cbt" },
-                    { text: "\"Il tutto è più della somma delle singole parti.\"", type: "gest" }, // Gestalt/Sist
-                    { text: "\"Siamo condannati a ripetere ciò che non ricordiamo.\"", type: "dina" }
+                    { text: "Un segnale che c'è un conflitto interno non risolto.", type: "dina" },
+                    { text: "Un comportamento appreso o un errore di valutazione della realtà.", type: "cbt" },
+                    { text: "Una tentata soluzione che, paradossalmente, mantiene il problema.", type: "sist" }, // Visione strategica/sistemica
+                    { text: "Un'interruzione nel flusso dell'esperienza presente.", type: "gest" }
                 ]
             },
             {
-                text: "Il \"passato\" del paziente serve a:",
+                text: "La \"Verità\" del paziente:",
                 options: [
-                    { text: "Capire come si sono formati gli schemi attuali, ma lavoro sul presente.", type: "cbt" },
-                    { text: "È il cuore della terapia: devo ricostruire la storia profonda.", type: "dina" },
-                    { text: "Mi interessa la storia delle generazioni e i miti familiari trasmessi.", type: "sist" }
+                    { text: "Non esiste una verità unica, esistono narrazioni più o meno utili.", type: "sist" }, // Costruzionismo sociale
+                    { text: "Va cercata sotto le difese e le razionalizzazioni.", type: "dina" },
+                    { text: "Va verificata: alcune convinzioni sono oggettivamente distorte.", type: "cbt" }
                 ]
             },
             {
-                text: "Cosa pensi dell'Inconscio?",
+                text: "Cosa ti affascina di più nel funzionamento umano?",
                 options: [
-                    { text: "È la chiave di tutto.", type: "dina" },
-                    { text: "Preferisco parlare di \"processi non consapevoli\" o schemi automatici.", type: "cbt" },
-                    { text: "Mi interessa più il \"non detto\" nelle relazioni che l'inconscio del singolo.", type: "sist" }
+                    { text: "L'efficienza dei processi mentali e come ottimizzarli.", type: "cbt" },
+                    { text: "La profondità e l'ambiguità dell'animo umano.", type: "dina" },
+                    { text: "L'autenticità e la capacità di sentire pienamente.", type: "gest" },
+                    { text: "L'interdipendenza: nessuno è un'isola, tutto è connesso.", type: "sist" }
                 ]
             },
             {
-                text: "La realtà è:",
+                text: "Il cambiamento vero avviene quando:",
                 options: [
-                    { text: "Oggettiva: ci sono comportamenti sani e patologici.", type: "cbt" },
-                    { text: "Costruita: ognuno ha la sua narrazione soggettiva.", type: "sist" },
-                    { text: "Fenomenologica: conta solo l'esperienza del \"qui ed ora\".", type: "gest" }
+                    { text: "La persona comprende razionalmente i propri meccanismi (Insight).", type: "cbt" }, // O Dina (ma qui spinge su razionale)
+                    { text: "La persona vive un'esperienza emotiva correttiva nel qui-ed-ora.", type: "gest" },
+                    { text: "Cambiano le regole del gioco o la prospettiva con cui si guarda la realtà.", type: "sist" } // Cambio di paradigma (II ordine)
                 ]
             },
             {
-                text: "Come vedi il sintomo (es. un attacco di panico)?",
+                text: "Il tempo che conta di più è:",
                 options: [
-                    { text: "Un errore di sistema da correggere o gestire.", type: "cbt" },
-                    { text: "Un messaggio metaforico che protegge un equilibrio familiare.", type: "sist" },
-                    { text: "Un compromesso tra un desiderio e una difesa interna.", type: "dina" }
+                    { text: "Il Presente: come gestire il problema oggi.", type: "cbt" },
+                    { text: "Il Passato: lì risiedono le cause.", type: "dina" },
+                    { text: "Il Tempo è circolare: passato e presente si influenzano continuamente.", type: "sist" } // Tempo non lineare
                 ]
             },
             {
-                text: "Quanto credi nel potere dell'insight (capire razionalmente il problema)?",
+                text: "Come consideri le emozioni intense in seduta?",
                 options: [
-                    { text: "Fondamentale, ma deve seguire l'azione comportamentale.", type: "cbt" },
-                    { text: "È il motore del cambiamento strutturale.", type: "dina" },
-                    { text: "Non basta capire, bisogna sentire o cambiare la regola del gioco.", type: "gest" }
+                    { text: "Preziose, ma vanno regolate se diventano travolgenti.", type: "cbt" },
+                    { text: "La via maestra per accedere a parti rimosse del sé.", type: "dina" },
+                    { text: "Il motore del contatto e della consapevolezza immediata.", type: "gest" },
+                    { text: "Informazioni su come il sistema sta reagendo al cambiamento.", type: "sist" }
                 ]
             },
             {
-                text: "L'essere umano è guidato soprattutto da:",
+                text: "L'identità di una persona è:",
                 options: [
-                    { text: "Obiettivi e credenze.", type: "cbt" },
-                    { text: "Pulsioni e desideri profondi.", type: "dina" },
-                    { text: "Bisogno di appartenenza e lealtà al gruppo.", type: "sist" }
+                    { text: "Il risultato della sua storia e dei suoi traumi.", type: "dina" },
+                    { text: "Un insieme di schemi cognitivi e credenze su di sé.", type: "cbt" },
+                    { text: "Qualcosa che emerge continuamente nelle relazioni con gli altri.", type: "sist" } // Identità relazionale
                 ]
             },
             {
-                text: "Il cambiamento avviene quando:",
+                text: "Quale concetto ti intriga di più?",
                 options: [
-                    { text: "Si impara a pensare in modo diverso.", type: "cbt" },
-                    { text: "Si integra una parte rinnegata di sé.", type: "gest" },
-                    { text: "Cambia il modo in cui gli altri rispondono a noi.", type: "sist" }
+                    { text: "Inconscio.", type: "dina" },
+                    { text: "Apprendimento.", type: "cbt" },
+                    { text: "Omeostasi (equilibrio).", type: "sist" },
+                    { text: "Consapevolezza.", type: "gest" }
                 ]
             },
             {
-                text: "Se dovessi usare una metafora per la mente, sarebbe:",
+                text: "Se la mente fosse una casa, tu saresti:",
                 options: [
-                    { text: "Un computer da riprogrammare.", type: "cbt" },
-                    { text: "Un iceberg sommerso.", type: "dina" },
-                    { text: "Una rete di connessioni.", type: "sist" }
-                ]
-            },
-            
-            // Area 2: Setting
-            {
-                text: "Chi vorresti idealmente nella stanza?",
-                options: [
-                    { text: "Solo l'individuo, faccia a faccia.", type: "gest" },
-                    { text: "Solo l'individuo, sul lettino o comunque distaccato.", type: "dina" },
-                    { text: "Tutta la famiglia o la coppia.", type: "sist" }
-                ]
-            },
-            {
-                text: "Quanto deve durare la terapia ideale?",
-                options: [
-                    { text: "Il meno possibile per risolvere il problema (mesi).", type: "cbt" },
-                    { text: "Quanto serve per una trasformazione profonda (anni).", type: "dina" },
-                    { text: "A cicli: si lavora, ci si ferma, si riprende.", type: "sist" }
-                ]
-            },
-            {
-                text: "Che tipo di relazione vuoi col paziente?",
-                options: [
-                    { text: "Collaborativa, paritaria, quasi \"educativa\".", type: "cbt" },
-                    { text: "Neutra, per permettere il transfert.", type: "dina" },
-                    { text: "Autentica, calda, basata sul contatto umano diretto.", type: "gest" }
-                ]
-            },
-            {
-                text: "Quanto parli durante la seduta?",
-                options: [
-                    { text: "Molto: spiego, guido, do compiti.", type: "cbt" },
-                    { text: "Poco: lascio spazio alle associazioni del paziente.", type: "dina" },
-                    { text: "Intervengo in modo strategico per scardinare equilibri.", type: "sist" }
-                ]
-            },
-            {
-                text: "Sei a tuo agio col silenzio prolungato in seduta?",
-                options: [
-                    { text: "Sì, è uno strumento potentissimo di lavoro.", type: "dina" },
-                    { text: "Ni, preferisco usarlo per far emergere emozioni nel qui ed ora.", type: "gest" },
-                    { text: "No, preferisco un dialogo attivo e costruttivo.", type: "cbt" }
-                ]
-            },
-            {
-                text: "Cosa pensi dei \"compiti a casa\" (homework)?",
-                options: [
-                    { text: "Essenziali per generalizzare il lavoro.", type: "cbt" },
-                    { text: "Inutili, il lavoro si fa in stanza.", type: "dina" },
-                    { text: "Utili se sono prescrizioni paradossali o osservazioni.", type: "sist" }
-                ]
-            },
-            {
-                text: "L'uso del contatto fisico o di esercizi corporei:",
-                options: [
-                    { text: "Mai.", type: "dina" },
-                    { text: "Perché no? Se serve a sbloccare un'emozione.", type: "gest" },
-                    { text: "Nelle sculture familiari si usa lo spazio corporeo.", type: "sist" }
-                ]
-            },
-            {
-                text: "Ti sentiresti a tuo agio a lavorare con uno specchio unidirezionale e un collega che ti osserva?",
-                options: [
-                    { text: "Sì, è il mio metodo preferito (lavoro d'équipe).", type: "sist" },
-                    { text: "Mi metterebbe ansia, preferisco l'intimità a due.", type: "dina" } // Also valid for Gestalt
-                ]
-            },
-            {
-                text: "Come gestisci le regole del setting (orari, pagamenti)?",
-                options: [
-                    { text: "In modo rigido, sono parte della cura (la cornice).", type: "dina" },
-                    { text: "In modo flessibile ma chiaro (contratto terapeutico).", type: "cbt" } // Also valid for Gestalt
-                ]
-            },
-            {
-                text: "Se un paziente ti chiede \"Lei cosa farebbe al posto mio?\", tu:",
-                options: [
-                    { text: "Analizzo perché me lo chiede.", type: "dina" },
-                    { text: "Posso dare un consiglio o insegnare una tecnica di problem solving.", type: "cbt" },
-                    { text: "Gli chiedo cosa direbbe suo padre al posto suo.", type: "sist" }
+                    { text: "L'architetto che ristruttura le stanze pericolanti.", type: "cbt" },
+                    { text: "L'archeologo che scava nelle fondamenta.", type: "dina" },
+                    { text: "L'urbanista che studia come la casa si inserisce nel quartiere.", type: "sist" }
                 ]
             },
 
-            // Area 3: Stile
+            // --- AREA 2: STILE E SETTING ---
             {
-                text: "Ti definisci più:",
+                text: "Il tuo stile comunicativo ideale è:",
                 options: [
-                    { text: "Razionale e logico.", type: "cbt" },
-                    { text: "Intuitivo e creativo.", type: "gest" },
-                    { text: "Riflessivo e analitico.", type: "dina" }
+                    { text: "Chiaro, direttivo, educativo.", type: "cbt" },
+                    { text: "Evocativo, metaforico, a volte enigmatico.", type: "sist" }, // O Dina
+                    { text: "Caldo, diretto, basato sulla risonanza.", type: "gest" },
+                    { text: "Neutrale, attendista, analitico.", type: "dina" }
                 ]
             },
             {
-                text: "Ti piace avere protocolli chiari da seguire?",
+                text: "Cosa pensi della diagnosi (es. DSM-5)?",
                 options: [
-                    { text: "Sì, mi danno sicurezza.", type: "cbt" },
-                    { text: "No, mi sento in gabbia. Preferisco improvvisare sul momento.", type: "gest" },
-                    { text: "Mi servono mappe teoriche generali, non protocolli step-by-step.", type: "sist" }
+                    { text: "Fondamentale per impostare il protocollo giusto.", type: "cbt" },
+                    { text: "Un'etichetta che rischia di congelare la persona in un ruolo.", type: "sist" },
+                    { text: "Utile orientamento, ma la struttura di personalità è un'altra cosa.", type: "dina" }
                 ]
             },
             {
-                text: "Di fronte a un'emozione fortissima del paziente (pianto disperato), tu:",
+                text: "In seduta, ti senti più a tuo agio se:",
                 options: [
-                    { text: "Resto lucido e analizzo cosa l'ha scatenata.", type: "cbt" },
-                    { text: "Mi connetto empaticamente e la vivo con lui.", type: "gest" },
-                    { text: "Osservo come cambia l'atmosfera nella stanza/relazione.", type: "sist" }
+                    { text: "C'è una struttura e sappiamo dove stiamo andando.", type: "cbt" },
+                    { text: "C'è spazio per l'imprevisto e la creatività.", type: "gest" },
+                    { text: "Riesco a collegare ciò che accade qui con la storia del paziente.", type: "dina" },
+                    { text: "Riesco a vedere i pattern ricorrenti che il paziente mette in atto con me.", type: "sist" }
                 ]
             },
             {
-                text: "Ti piace \"sfidare\" o provocare il paziente?",
+                text: "Quanto spazio dai al \"corpo\" in terapia?",
                 options: [
-                    { text: "Sì, se serve a rompere uno schema.", type: "sist" },
-                    { text: "No, preferisco accogliere e contenere.", type: "dina" }
+                    { text: "Molto: il corpo non mente ed è la sede dell'emozione.", type: "gest" },
+                    { text: "Lo osservo come comunicazione non verbale.", type: "sist" },
+                    { text: "Poco, mi concentro su parola e pensiero.", type: "cbt" } // O Dina classica
                 ]
             },
             {
-                text: "Quanto ti interessa la ricerca scientifica e i dati?",
+                text: "L'uso di compiti tra una seduta e l'altra:",
                 options: [
-                    { text: "Moltissimo, voglio usare metodi evidence-based.", type: "cbt" },
-                    { text: "Mi interessa più la letteratura, la filosofia o l'arte.", type: "dina" },
-                    { text: "Mi interessa la complessità e la teoria dei sistemi.", type: "sist" }
+                    { text: "Indispensabile per allenare nuove abilità.", type: "cbt" },
+                    { text: "Utile se serve a scardinare una rigidità o a osservare qualcosa.", type: "sist" },
+                    { text: "Non necessario, tutto avviene nella relazione terapeutica.", type: "dina" }
                 ]
             },
             {
-                text: "Sei disposto a \"metterti in gioco\" personalmente in seduta (self-disclosure)?",
+                text: "Se un paziente non migliora, la prima cosa che pensi è:",
                 options: [
-                    { text: "Sì, se la mia esperienza può aiutare.", type: "gest" },
-                    { text: "Assolutamente no, devo restare uno schermo bianco.", type: "dina" }
+                    { text: "Forse non stiamo usando la tecnica giusta.", type: "cbt" },
+                    { text: "Quale vantaggio secondario trae dal rimanere malato?", type: "dina" },
+                    { text: "Il sistema intorno a lui sta boicottando il cambiamento?", type: "sist" } // O "Il sintomo serve ancora a qualcosa"
                 ]
             },
             {
-                text: "Ti piace lavorare con i simboli e i sogni?",
+                text: "Il silenzio in stanza:",
                 options: [
-                    { text: "Sì, sono la via regia.", type: "dina" },
-                    { text: "Sì, ma li \"metto in scena\" nel presente.", type: "gest" },
-                    { text: "Preferisco lavorare su comportamenti concreti.", type: "cbt" }
+                    { text: "Va riempito con domande utili o spiegazioni.", type: "cbt" },
+                    { text: "È uno spazio di ascolto e risonanza.", type: "dina" },
+                    { text: "È un momento per sentire cosa accade nel contatto tra noi.", type: "gest" }
                 ]
             },
             {
-                text: "Ti senti più un:",
+                text: "La relazione terapeutica serve a:",
                 options: [
-                    { text: "Allenatore / Insegnante.", type: "cbt" },
-                    { text: "Archeologo.", type: "dina" },
-                    { text: "Regista teatrale.", type: "gest" } // Also valid for Systemic
+                    { text: "Creare un'alleanza per lavorare sul problema.", type: "cbt" },
+                    { text: "Ripercorrere e correggere antichi modelli relazionali.", type: "dina" },
+                    { text: "Offrire un'esperienza reale e autentica di contatto.", type: "gest" },
+                    { text: "Perturbare il sistema e introdurre novità.", type: "sist" }
                 ]
             },
             {
-                text: "Come tolleri l'incertezza?",
+                text: "Preferisci lavorare:",
                 options: [
-                    { text: "Male, voglio capire subito diagnosi e prognosi.", type: "cbt" },
-                    { text: "Bene, so stare nel caos creativo.", type: "gest" },
-                    { text: "Bene, l'attesa è parte del processo.", type: "dina" }
+                    { text: "Sugli obiettivi definiti dal paziente.", type: "cbt" },
+                    { text: "Sui sogni e le fantasie.", type: "dina" },
+                    { text: "Sulle interazioni e le comunicazioni.", type: "sist" }
                 ]
             },
             {
-                text: "Ti piace usare test e questionari?",
+                text: "Come gestisci la fine della terapia?",
                 options: [
-                    { text: "Sì, molto utili per monitorare.", type: "cbt" },
-                    { text: "No, riducono la complessità della persona.", type: "gest" } // Valid for Dina/Sist too
+                    { text: "Quando i sintomi sono rientrati e gli obiettivi raggiunti.", type: "cbt" },
+                    { text: "È un processo lungo di elaborazione del distacco.", type: "dina" },
+                    { text: "Spesso si fanno follow-up distanziati nel tempo.", type: "sist" }
                 ]
             },
 
-            // Area 4: Scenari
+            // --- AREA 3: PERSONALITÀ DEL TERAPEUTA ---
             {
-                text: "Paziente con fobia dei piccioni. Cosa ti viene spontaneo fare?",
+                text: "Quale qualità ti riconosci di più?",
                 options: [
-                    { text: "Capire cosa simboleggia il piccione nella sua infanzia.", type: "dina" },
-                    { text: "Accompagnarlo gradualmente vicino a un piccione.", type: "cbt" },
-                    { text: "Chiedere chi altro in famiglia ha paure simili.", type: "sist" }
+                    { text: "Organizzazione e chiarezza.", type: "cbt" },
+                    { text: "Intuizione e capacità di connessione.", type: "sist" },
+                    { text: "Pazienza e profondità.", type: "dina" },
+                    { text: "Spontaneità e calore.", type: "gest" }
                 ]
             },
             {
-                text: "Coppia in crisi. Lui non parla, lei urla.",
+                text: "Cosa ti stanca di più?",
                 options: [
-                    { text: "Do la parola a lui e chiedo a lei di ascoltare (regole di comunicazione).", type: "sist" },
-                    { text: "Analizzo le proiezioni che si scambiano a vicenda.", type: "dina" },
-                    { text: "Vedo la coppia, ma potrei suggerire percorsi individuali.", type: "cbt" }
+                    { text: "La ripetitività senza sbocchi.", type: "cbt" }, // Vuole risultati
+                    { text: "La superficialità.", type: "dina" },
+                    { text: "La rigidità mentale e l'impossibilità di vedere alternative.", type: "sist" }
                 ]
             },
             {
-                text: "Un paziente ti dice \"Mi sento diviso in due parti\".",
+                text: "Ti piace l'idea di usare protocolli standardizzati?",
                 options: [
-                    { text: "Uso la tecnica della sedia vuota per far parlare le due parti.", type: "gest" },
-                    { text: "Analizzo il conflitto intrapsichico.", type: "dina" },
-                    { text: "Indago le credenze contrastanti.", type: "cbt" }
+                    { text: "Sì, mi danno una guida sicura e scientifica.", type: "cbt" },
+                    { text: "No, ogni persona è un universo unico e irripetibile.", type: "gest" }, // O Dina
+                    { text: "Uso mappe generali, ma il percorso lo costruiamo passo dopo passo.", type: "sist" }
                 ]
             },
             {
-                text: "Un adolescente anoressica.",
+                text: "Quanto sei disposto a essere \"attivo\" in seduta?",
                 options: [
-                    { text: "È indispensabile convocare i genitori. Il problema non è solo suo.", type: "sist" },
-                    { text: "Lavoro sui suoi schemi di perfezionismo e controllo.", type: "cbt" },
-                    { text: "Lavoro sul rifiuto del corpo femminile materno.", type: "dina" }
+                    { text: "Molto: propongo esercizi, schede, spiegazioni.", type: "cbt" },
+                    { text: "Abbastanza: posso essere provocatorio o prescritivo.", type: "sist" }, // Stile strategico
+                    { text: "Poco: lascio che sia il paziente a portare il materiale.", type: "dina" }
                 ]
             },
             {
-                text: "Paziente che non ottiene risultati dopo 6 mesi.",
+                text: "La tua curiosità è rivolta soprattutto:",
                 options: [
-                    { text: "Rivaluto la diagnosi e cambio tecnica/protocollo.", type: "cbt" },
-                    { text: "Analizzo le resistenze: perché non vuole guarire?", type: "dina" },
-                    { text: "Introduco una variabile nuova nel sistema (es. chiamo il partner).", type: "sist" }
+                    { text: "Al \"Perché\" è successo.", type: "dina" },
+                    { text: "Al \"Come\" funziona adesso.", type: "cbt" }, // O Gestalt
+                    { text: "Al \"A cosa serve\" questo comportamento.", type: "sist" } // Funzionalismo sistemico
                 ]
             },
             {
-                text: "L'obiettivo finale della terapia è:",
+                text: "Ti senti più scienziato o artista?",
                 options: [
-                    { text: "L'autonomia e la gestione dei sintomi.", type: "cbt" },
-                    { text: "La conoscenza di sé e la verità interiore.", type: "dina" },
-                    { text: "L'autenticità e la pienezza dell'esperienza.", type: "gest" }
+                    { text: "Scienziato: cerco evidenze e metodi riproducibili.", type: "cbt" },
+                    { text: "Artista: ogni terapia è una creazione unica.", type: "gest" }, // O Dina
+                    { text: "Un ricercatore che partecipa all'esperimento che osserva.", type: "sist" } // Cibernetica II ordine
                 ]
             },
             {
-                text: "Cosa pensi del DSM-5 (Manuale Diagnostico)?",
+                text: "L'ironia in terapia:",
                 options: [
-                    { text: "La mia bibbia.", type: "cbt" },
-                    { text: "Utile per comunicare, ma non descrive la persona.", type: "gest" },
-                    { text: "Un'etichetta pericolosa che cristallizza il sistema.", type: "sist" }
+                    { text: "Utile per sdrammatizzare e ristrutturare il significato.", type: "sist" }, // O CBT
+                    { text: "Da usare con cautela, potrebbe essere una difesa.", type: "dina" },
+                    { text: "Ottima se autentica e nasce nel momento.", type: "gest" }
                 ]
             },
             {
-                text: "Preferisci lavorare sul:",
+                text: "La tua libreria ideale contiene:",
                 options: [
-                    { text: "Come (il processo).", type: "gest" },
-                    { text: "Cosa (il contenuto).", type: "cbt" },
-                    { text: "Perché (la causa).", type: "dina" }
+                    { text: "Manuali tecnici, neuroscienze, statistica.", type: "cbt" },
+                    { text: "Filosofia, antropologia, teoria dei sistemi.", type: "sist" },
+                    { text: "Letteratura classica, mitologia, psicoanalisi.", type: "dina" }
                 ]
             },
             {
-                text: "Ti affascina di più:",
+                text: "Come vivi l'idea di lavorare in équipe?",
                 options: [
-                    { text: "L'efficacia e la rapidità.", type: "cbt" },
-                    { text: "La profondità e il mistero.", type: "dina" },
-                    { text: "L'interconnessione e la complessità.", type: "sist" }
+                    { text: "Fondamentale: più punti di vista arricchiscono la mappa.", type: "sist" },
+                    { text: "Utile per confronto tecnico sui casi difficili.", type: "cbt" },
+                    { text: "Preferisco la supervisione individuale sul mio controtransfert.", type: "dina" }
                 ]
             },
             {
-                text: "Se non fossi psicologo, saresti:",
+                text: "Cosa pensi del \"paradosso\"?",
                 options: [
-                    { text: "Un ingegnere o un biologo.", type: "cbt" },
-                    { text: "Uno scrittore o uno storico.", type: "dina" },
-                    { text: "Un sociologo o un antropologo.", type: "sist" }
+                    { text: "Uno strumento potente per aggirare le resistenze.", type: "sist" },
+                    { text: "Confusivo, preferisco la logica lineare.", type: "cbt" },
+                    { text: "Interessante, ma preferisco l'interpretazione.", type: "dina" }
+                ]
+            },
+
+            // --- AREA 4: SCENARI CLINICI (Rivisti) ---
+            {
+                text: "Paziente: \"Ho paura di guidare\". Il tuo primo pensiero va a:",
+                options: [
+                    { text: "Quando è iniziato e quali pensieri ha mentre guida.", type: "cbt" },
+                    { text: "Cosa accadrebbe nella sua vita (e di chi gli sta intorno) se ricominciasse a guidare.", type: "sist" },
+                    { text: "Cosa rappresenta simbolicamente l'auto o l'autonomia.", type: "dina" }
+                ]
+            },
+            {
+                text: "Un paziente descrive un litigio col partner. Tu:",
+                options: [
+                    { text: "Analizzi come interpreta le parole del partner (distorsioni).", type: "cbt" },
+                    { text: "Ti chiedi quale \"danza\" relazionale stanno mettendo in atto entrambi.", type: "sist" }, // Circolarità
+                    { text: "Esplori cosa proietta il paziente sul partner.", type: "dina" }
+                ]
+            },
+            {
+                text: "Un paziente sembra recitare un copione sempre uguale nella vita.",
+                options: [
+                    { text: "Indago la coazione a ripetere e i traumi infantili.", type: "dina" },
+                    { text: "Cerco di rompere lo schema con un'azione inaspettata.", type: "sist" }, // O Gestalt
+                    { text: "Lavoro per modificare le credenze di base che sostengono il copione.", type: "cbt" }
+                ]
+            },
+            {
+                text: "Disturbo Alimentare. Il focus è:",
+                options: [
+                    { text: "Il controllo del peso e l'immagine corporea distorta.", type: "cbt" },
+                    { text: "Il rifiuto del cibo come metafora di un rifiuto relazionale o di crescita.", type: "dina" },
+                    { text: "Come il sintomo regola le distanze o il potere nelle sue relazioni significative.", type: "sist" }
+                ]
+            },
+            {
+                text: "Il paziente ti chiede consigli pratici su una decisione.",
+                options: [
+                    { text: "Analizzo con lui pro e contro (problem solving).", type: "cbt" },
+                    { text: "Non rispondo direttamente: indago perché non riesce a decidere.", type: "dina" },
+                    { text: "Gli chiedo: \"Se tu scegliessi X, chi sarebbe il più sorpreso?\"", type: "sist" } // Domanda circolare
+                ]
+            },
+            {
+                text: "Un lutto non elaborato.",
+                options: [
+                    { text: "Lavoro sulle emozioni bloccate e sul 'finire' la relazione (Gestalt).", type: "gest" },
+                    { text: "Analizzo l'ambivalenza verso l'oggetto perduto.", type: "dina" },
+                    { text: "Osservo come la perdita ha riorganizzato gli equilibri di chi è rimasto.", type: "sist" }
+                ]
+            },
+            {
+                text: "Paziente ossessivo (DOC).",
+                options: [
+                    { text: "Esposizione e prevenzione della risposta (protocollo aureo).", type: "cbt" },
+                    { text: "Indago quale emozione intollerabile viene tenuta a bada dal rito.", type: "dina" },
+                    { text: "Mi chiedo: se smettesse di ossessionarsi, di cosa dovrebbe occuparsi?", type: "sist" }
+                ]
+            },
+            {
+                text: "Ti piace usare metafore in seduta?",
+                options: [
+                    { text: "Sì, costruisco storie che rispecchino la situazione del paziente.", type: "sist" }, // O Gestalt
+                    { text: "Sì, per spiegare concetti psicoeducativi.", type: "cbt" },
+                    { text: "Sì, uso i simboli portati dai sogni del paziente.", type: "dina" }
+                ]
+            },
+            {
+                text: "La \"Resistenza\" al cambiamento:",
+                options: [
+                    { text: "Va analizzata: protegge da un'angoscia.", type: "dina" },
+                    { text: "Non esiste: è la risposta coerente del sistema al modo in cui stiamo lavorando.", type: "sist" }, // Concetto chiave sistemico
+                    { text: "È un ostacolo da superare con la motivazione e l'impegno.", type: "cbt" }
+                ]
+            },
+            {
+                text: "Il tuo motto segreto potrebbe essere:",
+                options: [
+                    { text: "\"Se cambi il modo di vedere le cose, le cose cambiano.\"", type: "cbt" }, // Epitteto
+                    { text: "\"Dove era l'Es, deve subentrare l'Io.\"", type: "dina" }, // Freud
+                    { text: "\"Il tutto è diverso dalla somma delle parti.\"", type: "gest" }, // Gestalt
+                    { text: "\"Non si può non comunicare.\"", type: "sist" } // Watzlawick
                 ]
             }
         ];
